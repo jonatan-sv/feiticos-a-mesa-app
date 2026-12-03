@@ -1,98 +1,477 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Feitiços à Mesa!</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
-<style>
-:root{--ink:#2A1F3D;--cream:#FFFBF2;--or:#F2A23C;--pur:#766CA8;--lil:#ECE8F6;--mid:#5B4B8A;--bg:#2A1F3D;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-html,body{height:100%;margin:0}
-body{background:var(--bg);display:flex;align-items:center;justify-content:center;font-family:Nunito,sans-serif;color:var(--ink)}
-#phone{position:relative;width:390px;max-width:100%;height:min(844px,100%);background:var(--cream);overflow:hidden;border-radius:36px;box-shadow:0 0 0 10px #1A1426,0 24px 48px rgba(0,0,0,.45)}
-@media(max-width:430px){#phone{border-radius:0;box-shadow:none;height:100%}}
-.scr{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;padding:20px 20px 24px;overflow:hidden}
-.pur{background:var(--pur)}
-h1,h2,h3{font-family:Fredoka,sans-serif;margin:0}
-p{margin:0}
-button,a.b{font-family:inherit;color:inherit}
-.btn{display:flex;align-items:center;justify-content:center;height:56px;border-radius:999px;background:var(--ink);color:var(--cream);border:2.5px solid var(--ink);box-shadow:0 5px 0 var(--or);font:600 20px Fredoka,sans-serif;cursor:pointer;text-decoration:none;flex:none;padding:0 20px}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn.w{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--ink)}
-.btn.d{height:50px;background:#fff;color:var(--ink);border:2.5px dashed #8C84B8;box-shadow:none;font-size:17px;gap:8px}
-.bk{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ink);background:var(--cream);display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;padding:0}
-.top{display:flex;align-items:center;gap:12px;height:48px}
-.pill{display:flex;align-items:center;gap:8px;height:48px;padding:0 16px 0 10px;border-radius:999px;border:2.5px solid var(--ink);background:#fff;font-weight:800;font-size:15px;cursor:pointer}
-.steps{display:flex;gap:6px;font-size:13px;font-weight:800}
-.steps span{flex:1;text-align:center;border-radius:999px;padding:8px 0;background:var(--lil);color:var(--mid)}
-.steps .on{background:var(--ink);color:var(--cream)}
-.card{background:#fff;border:2.5px solid var(--ink);border-radius:22px;box-shadow:0 5px 0 var(--ink);padding:14px 18px}
-.info{display:flex;gap:10px;align-items:center;background:var(--lil);border-radius:16px;padding:12px 14px;font-size:14px;font-weight:700}
-.ring{position:relative;align-self:center;flex:none}
-.ing{position:absolute;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fff;border:2.5px solid var(--ink);padding:0}
-.ing.base{background:var(--or)}
-.ing.fut{background:var(--cream);border:2.5px dashed #6E66A0}
-.ing.sel{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ink)}
-.ing.lock{background:#9C94C8;border:2.5px dashed var(--ink);opacity:.7;cursor:not-allowed}
-.ing b{position:absolute;right:-6px;top:-6px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
-.ov{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;padding:96px 36px 44px;gap:14px;text-align:center}
-.ov .tag{font-size:13px;font-weight:800;letter-spacing:1.5px;color:var(--mid)}
-.row{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #E2DDF0;border-radius:16px;padding:8px 12px}
-.row i{width:32px;height:32px;border-radius:50%;background:var(--lil);display:flex;align-items:center;justify-content:center;font:600 15px Fredoka;color:var(--mid);font-style:normal;flex:none}
-.err{background:#FDE7E4;border:2px solid #D0473B;border-radius:14px;padding:10px 12px;font-weight:800;font-size:14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.mini{border:2px solid var(--ink);background:#fff;border-radius:999px;font-weight:800;font-size:13px;padding:6px 12px;cursor:pointer}
-#toast{position:absolute;left:20px;right:20px;bottom:90px;z-index:9;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;font-weight:800;font-size:14px;text-align:center;display:none}
-.book{flex:1;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px;scrollbar-width:none}
-.pg{flex:none;width:342px;scroll-snap-align:center;background:var(--cream);border:2.5px solid var(--ink);border-radius:8px 22px 22px 8px;box-shadow:inset 14px 0 0 -6px #E2DDF0,0 6px 0 var(--ink);padding:20px 20px 18px 28px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;overflow-y:auto}
-.rc{display:flex;flex-direction:column;gap:8px;padding-bottom:14px;border-bottom:2px dashed #E2DDF0}
-.rc:last-child{border:0}
-.chain{display:flex;align-items:center}
-.chain .ing{position:static;flex:none}
-.chain s{width:14px;height:3px;background:var(--ink)}
-.ok{font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:#DDF1E4;color:#2E7D4F}
-.no{background:var(--lil);color:var(--mid)}
-canvas{image-rendering:pixelated}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Feitiços à Mesa!</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+  <style>
+    :root {
+      --ink: #2A1F3D;
+      --cream: #FFFBF2;
+      --or: #F2A23C;
+      --pur: #766CA8;
+      --lil: #ECE8F6;
+      --mid: #5B4B8A;
+      --bg: #2A1F3D;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      color-scheme: dark
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0
+    }
+
+    body {
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Nunito, sans-serif;
+      color: var(--ink)
+    }
+
+    #phone {
+      position: relative;
+      width: 390px;
+      max-width: 100%;
+      height: min(844px, 100%);
+      background: var(--cream);
+      overflow: hidden;
+      border-radius: 36px;
+      box-shadow: 0 0 0 10px #1A1426, 0 24px 48px rgba(0, 0, 0, .45)
+    }
+
+    #app {
+      width: calc(100%/var(--k, 1));
+      height: calc(100%/var(--k, 1));
+      zoom: var(--k, 1);
+      position: relative
+    }
+
+    @media(max-width:430px) {
+      #phone {
+        width: 100%;
+        border-radius: 0;
+        box-shadow: none;
+        height: 100%
+      }
+    }
+
+    .scr>*,
+    .ov>* {
+      flex-shrink: 0
+    }
+
+    .scr {
+      position: absolute;
+      inset: 0;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px 20px 24px;
+      overflow-x: hidden;
+      overflow-y: auto
+    }
+
+    .pur {
+      background: var(--pur)
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Fredoka, sans-serif;
+      margin: 0
+    }
+
+    p {
+      margin: 0
+    }
+
+    button,
+    a.b {
+      font-family: inherit;
+      color: inherit
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 56px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--cream);
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 5px 0 var(--or);
+      font: 600 20px Fredoka, sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      flex: none;
+      padding: 0 20px
+    }
+
+    .btn:disabled {
+      opacity: .45;
+      cursor: not-allowed
+    }
+
+    .btn.w {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 5px 0 var(--ink)
+    }
+
+    .btn.d {
+      height: 50px;
+      background: #fff;
+      color: var(--ink);
+      border: 2.5px dashed #8C84B8;
+      box-shadow: none;
+      font-size: 17px;
+      gap: 8px
+    }
+
+    .bk {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      cursor: pointer;
+      padding: 0
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 48px
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 16px 0 10px;
+      border-radius: 999px;
+      border: 2.5px solid var(--ink);
+      background: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer
+    }
+
+    .steps {
+      display: flex;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800
+    }
+
+    .steps span {
+      flex: 1;
+      text-align: center;
+      border-radius: 999px;
+      padding: 8px 0;
+      background: var(--lil);
+      color: var(--mid)
+    }
+
+    .steps .on {
+      background: var(--ink);
+      color: var(--cream)
+    }
+
+    .card {
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 0 5px 0 var(--ink);
+      padding: 14px 18px
+    }
+
+    .info {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: var(--lil);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700
+    }
+
+    .ring {
+      position: relative;
+      align-self: center;
+      flex: none
+    }
+
+    .ing {
+      position: absolute;
+      border-radius: 50%;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      padding: 0
+    }
+
+    .ing.base {
+      background: var(--or)
+    }
+
+    .ing.fut {
+      background: var(--cream);
+      border: 2.5px dashed #6E66A0
+    }
+
+    .ing.sel {
+      box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--ink)
+    }
+
+    .ing.lock {
+      background: #9C94C8;
+      border: 2.5px dashed var(--ink);
+      opacity: .7;
+      cursor: not-allowed
+    }
+
+    .ing b {
+      position: absolute;
+      right: -6px;
+      top: -6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .ov {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      overflow-y: auto;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 96px 36px 44px;
+      gap: 14px;
+      text-align: center
+    }
+
+    .ov .tag {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--mid)
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      border: 2px solid #E2DDF0;
+      border-radius: 16px;
+      padding: 8px 12px
+    }
+
+    .row i {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--lil);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 600 15px Fredoka;
+      color: var(--mid);
+      font-style: normal;
+      flex: none
+    }
+
+    .err {
+      background: #FDE7E4;
+      border: 2px solid #D0473B;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start
+    }
+
+    .mini {
+      border: 2px solid var(--ink);
+      background: #fff;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 12px;
+      cursor: pointer
+    }
+
+    #toast {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 90px;
+      z-index: 9;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 800;
+      font-size: 14px;
+      text-align: center;
+      display: none
+    }
+
+    .book {
+      flex: 1;
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 0 24px;
+      scrollbar-width: none
+    }
+
+    .pg {
+      flex: none;
+      width: 342px;
+      scroll-snap-align: center;
+      background: var(--cream);
+      border: 2.5px solid var(--ink);
+      border-radius: 8px 22px 22px 8px;
+      box-shadow: inset 14px 0 0 -6px #E2DDF0, 0 6px 0 var(--ink);
+      padding: 20px 20px 18px 28px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto
+    }
+
+    .rc {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed #E2DDF0
+    }
+
+    .rc:last-child {
+      border: 0
+    }
+
+    .chain {
+      display: flex;
+      align-items: center
+    }
+
+    .chain .ing {
+      position: static;
+      flex: none
+    }
+
+    .chain s {
+      width: 14px;
+      height: 3px;
+      background: var(--ink)
+    }
+
+    .ok {
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 3px 10px;
+      background: #DDF1E4;
+      color: #2E7D4F
+    }
+
+    .no {
+      background: var(--lil);
+      color: var(--mid)
+    }
+
+    canvas {
+      image-rendering: pixelated
+    }
+  </style>
 </head>
+
 <body>
-<div id="phone"><div id="app"></div><div id="toast"></div></div>
-<script>
-const $=s=>document.querySelector(s);
-const ls={g:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const P={orv:'M12 3c3 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 3-6.5 6-11z',poe:'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6l-5.4 2.9 1.2-6-4.5-4.2 6.1-.7z',sal:'M5 19C5 11 10 5 19 5c0 9-6 14-14 14zM5 19l8-8',pim:'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 2.5 2 3 4 .5-2 0-5 0-7z',lua:'M15 4a8 8 0 1 0 5 13A7 7 0 0 1 15 4z',cog:'M4 12a8 7 0 0 1 16 0zM10 12v6a2 2 0 0 0 4 0v-6'};
-const NM={orv:'Orvalho',poe:'Poeira de estrela',sal:'Folha de sálvia',pim:'Pimenta-de-fogo',lua:'Lua crescente',cog:'Cogumelo'};
-const ING=['orv','poe','sal','pim','lua','cog','poe','orv','sal','lua'],BASE=[0,4,8];
-const POS=[[132,7],[189,48],[246,90],[224,157],[202,224],[132,224],[62,224],[40,157],[18,90],[75,48]];
-const REC=[['Feitiços simples',[['Brisa Doce',['orv','sal'],'Gira o tabuleiro uma casa no sentido do vento.'],['Chá da Coragem',['sal','pim'],'O alvo joga o dado duas vezes e fica com o maior.'],['Luz de Vela',['lua','poe'],'Revela um ingrediente escondido do alvo.']]],['Feitiços fortes',[['Sopa do Redemoinho',['orv','poe','lua','pim'],'Inverte a direção do giro até a próxima rodada.'],['Ensopado Sonolento',['lua','cog','sal','orv'],'O alvo perde a próxima vez.'],['Caldo das Estrelas',['sal','poe','cog'],'Troque um ingrediente com qualquer jogador.']]]];
-const ALL=REC.flatMap(x=>x[1]);
-const CH=[['Alecrim','#5B8F5A','Colhe ervas antes do sol nascer e jura que o caldeirão ronrona quando está feliz.'],['Canela','#C46A2E','Tempera tudo com uma pitada de coragem. Nunca mede, sempre acerta.'],['Pimenta','#D0473B','Cozinha com pressa e fogo alto. Seus feitiços chegam fumegando, às vezes antes da hora.'],['Sálvia','#4E8FA6','Silenciosa e observadora, anota cada receita no vento. Dizem que ouve o que as ervas sussurram.'],['Lavanda','#8C6BC8','Faz poções que cheiram a domingo de manhã. Aprendeu a cozinhar com a avó e guarda as receitas num caderno torto, cheio de manchas de orvalho.']];
-const CPOS=[[118,0],[230,82],[187,214],[49,214],[6,82]];
-const DEF=['b','h','h','f','b','h','f','h','b','f'];
-const INV=ls.g('inv')||{};
-CH.forEach((_,c)=>{if(!INV[c]){const nb=[1,2,3,5,6,7,9],st=['h','h','f','h','f','h','f'],a=[...DEF];nb.forEach((p,j)=>a[p]=st[(j+c)%7]);INV[c]=a}});
-let pid=ls.g('pid');if(!pid){pid='p'+Math.random().toString(36).slice(2,9);ls.s('pid',pid)}
-const S={scr:'inicio',role:null,players:{host:{c:null,on:true}},wind:'h',sel:null,ov:null,det:false,mix:[],prev:'principal',res:null,step:1,err:'',pend:false};
-const ME=()=>S.role=='host'?'host':pid;
-const myc=()=>S.players[ME()]?.c;
-const icon=(k,sz=24,col='#2A1F3D',sw=2)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${NM[k]}"><path d="${P[k]}"/></svg>`;
-const wit=(c,sz,sw=2.5)=>`<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="32" cy="40" r="15" fill="#FFE3C8" stroke="#2A1F3D" stroke-width="${sw}"/><path d="M32 4L46 30H18Z" fill="${c}" stroke="#2A1F3D" stroke-width="${sw}" stroke-linejoin="round"/><path d="M10 31H54" stroke="#2A1F3D" stroke-width="3.5" stroke-linecap="round"/><circle cx="26.5" cy="41" r="2" fill="#2A1F3D"/><circle cx="37.5" cy="41" r="2" fill="#2A1F3D"/><path d="M27 47q5 4 10 0" fill="none" stroke="#2A1F3D" stroke-width="2" stroke-linecap="round"/></svg>`;
-const back=a=>`<button class="bk" aria-label="Voltar" onclick="${a}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1F3D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;
-const wind=(sz,sw=2.4)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="#2A1F3D" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="${S.wind=='a'?'transform:scaleX(-1)':''}"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/></svg>`;
-const wifi=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B4B8A" stroke-width="2.2" stroke-linecap="round" style="flex:none"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg>`;
-function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+  <div id="phone">
+    <div id="app"></div>
+    <div id="toast"></div>
+  </div>
+  <script>
+    const $ = s => document.querySelector(s);
+    const ls = { g: k => { try { return JSON.parse(localStorage.getItem(k)) } catch (e) { return null } }, s: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) { } } };
+    const P = { orv: 'M12 3c3 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 3-6.5 6-11z', poe: 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6l-5.4 2.9 1.2-6-4.5-4.2 6.1-.7z', sal: 'M5 19C5 11 10 5 19 5c0 9-6 14-14 14zM5 19l8-8', pim: 'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 2.5 2 3 4 .5-2 0-5 0-7z', lua: 'M15 4a8 8 0 1 0 5 13A7 7 0 0 1 15 4z', cog: 'M4 12a8 7 0 0 1 16 0zM10 12v6a2 2 0 0 0 4 0v-6' };
+    const NM = { orv: 'Orvalho', poe: 'Poeira de estrela', sal: 'Folha de sálvia', pim: 'Pimenta-de-fogo', lua: 'Lua crescente', cog: 'Cogumelo' };
+    const ING = ['orv', 'poe', 'sal', 'pim', 'lua', 'cog', 'poe', 'orv', 'sal', 'lua'], BASE = [0, 4, 8];
+    const POS = [[132, 7], [189, 48], [246, 90], [224, 157], [202, 224], [132, 224], [62, 224], [40, 157], [18, 90], [75, 48]];
+    const REC = [['Feitiços simples', [['Brisa Doce', ['orv', 'sal'], 'Gira o tabuleiro uma casa no sentido do vento.'], ['Chá da Coragem', ['sal', 'pim'], 'O alvo joga o dado duas vezes e fica com o maior.'], ['Luz de Vela', ['lua', 'poe'], 'Revela um ingrediente escondido do alvo.']]], ['Feitiços fortes', [['Sopa do Redemoinho', ['orv', 'poe', 'lua', 'pim'], 'Inverte a direção do giro até a próxima rodada.'], ['Ensopado Sonolento', ['lua', 'cog', 'sal', 'orv'], 'O alvo perde a próxima vez.'], ['Caldo das Estrelas', ['sal', 'poe', 'cog'], 'Troque um ingrediente com qualquer jogador.']]]];
+    const ALL = REC.flatMap(x => x[1]);
+    const CH = [['Alecrim', '#5B8F5A', 'Colhe ervas antes do sol nascer e jura que o caldeirão ronrona quando está feliz.'], ['Canela', '#C46A2E', 'Tempera tudo com uma pitada de coragem. Nunca mede, sempre acerta.'], ['Pimenta', '#D0473B', 'Cozinha com pressa e fogo alto. Seus feitiços chegam fumegando, às vezes antes da hora.'], ['Sálvia', '#4E8FA6', 'Silenciosa e observadora, anota cada receita no vento. Dizem que ouve o que as ervas sussurram.'], ['Lavanda', '#8C6BC8', 'Faz poções que cheiram a domingo de manhã. Aprendeu a cozinhar com a avó e guarda as receitas num caderno torto, cheio de manchas de orvalho.']];
+    const CPOS = [[118, 0], [230, 82], [187, 214], [49, 214], [6, 82]];
+    const DEF = ['b', 'h', 'h', 'f', 'b', 'h', 'f', 'h', 'b', 'f'];
+    const INV = ls.g('inv') || {};
+    CH.forEach((_, c) => { if (!INV[c]) { const nb = [1, 2, 3, 5, 6, 7, 9], st = ['h', 'h', 'f', 'h', 'f', 'h', 'f'], a = [...DEF]; nb.forEach((p, j) => a[p] = st[(j + c) % 7]); INV[c] = a } });
+    let pid = ls.g('pid'); if (!pid) { pid = 'p' + Math.random().toString(36).slice(2, 9); ls.s('pid', pid) }
+    const S = { scr: 'inicio', role: null, players: { host: { c: null, on: true } }, wind: 'h', sel: null, ov: null, det: false, mix: [], prev: 'principal', res: null, step: 1, err: '', pend: false };
+    const ME = () => S.role == 'host' ? 'host' : pid;
+    const myc = () => S.players[ME()]?.c;
+    const icon = (k, sz = 24, col = '#2A1F3D', sw = 2) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${NM[k]}"><path d="${P[k]}"/></svg>`;
+    const wit = (c, sz, sw = 2.5) => `<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="32" cy="40" r="15" fill="#FFE3C8" stroke="#2A1F3D" stroke-width="${sw}"/><path d="M32 4L46 30H18Z" fill="${c}" stroke="#2A1F3D" stroke-width="${sw}" stroke-linejoin="round"/><path d="M10 31H54" stroke="#2A1F3D" stroke-width="3.5" stroke-linecap="round"/><circle cx="26.5" cy="41" r="2" fill="#2A1F3D"/><circle cx="37.5" cy="41" r="2" fill="#2A1F3D"/><path d="M27 47q5 4 10 0" fill="none" stroke="#2A1F3D" stroke-width="2" stroke-linecap="round"/></svg>`;
+    const back = a => `<button class="bk" aria-label="Voltar" onclick="${a}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1F3D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;
+    const wind = (sz, sw = 2.4) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="#2A1F3D" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="${S.wind == 'a' ? 'transform:scaleX(-1)' : ''}"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/></svg>`;
+    const wifi = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B4B8A" stroke-width="2.2" stroke-linecap="round" style="flex:none"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg>`;
+    function toast(t) { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', 2600) }
 
-/* ---------- receitas ---------- */
-const owned=(c,i)=>INV[c][i]!='f';
-function missing(r,c){const u=new Set();let m=0;r[1].forEach((k,j)=>{const x=ING.findIndex((y,i)=>y==k&&!u.has(i)&&owned(c,i)&&(j>0||BASE.includes(i)));x<0?m++:u.add(x)});return m}
-const chain=(keys,sz=38)=>`<div class="chain">${keys.map((k,j)=>(j?'<s></s>':'')+`<span class="ing ${j?'':'base'}" style="width:${sz}px;height:${sz}px" title="${NM[k]}">${icon(k,sz*.52)}</span>`).join('')}</div>`;
-const match=()=>ALL.find(r=>r[1].length==S.mix.length&&r[1].every((k,j)=>ING[S.mix[j]]==k))&&BASE.includes(S.mix[0])?ALL.find(r=>r[1].length==S.mix.length&&r[1].every((k,j)=>ING[S.mix[j]]==k)):null;
+    /* ---------- receitas ---------- */
+    const owned = (c, i) => INV[c][i] != 'f';
+    function missing(r, c) { const u = new Set(); let m = 0; r[1].forEach((k, j) => { const x = ING.findIndex((y, i) => y == k && !u.has(i) && owned(c, i) && (j > 0 || BASE.includes(i))); x < 0 ? m++ : u.add(x) }); return m }
+    const chain = (keys, sz = 38) => `<div class="chain">${keys.map((k, j) => (j ? '<s></s>' : '') + `<span class="ing ${j ? '' : 'base'}" style="width:${sz}px;height:${sz}px" title="${NM[k]}">${icon(k, sz * .52)}</span>`).join('')}</div>`;
+    const match = () => ALL.find(r => r[1].length == S.mix.length && r[1].every((k, j) => ING[S.mix[j]] == k)) && BASE.includes(S.mix[0]) ? ALL.find(r => r[1].length == S.mix.length && r[1].every((k, j) => ING[S.mix[j]] == k)) : null;
 
-/* ---------- telas ---------- */
-const SC={
-inicio:()=>`<div class="scr" style="padding:48px 28px 28px;gap:20px">
+    /* ---------- telas ---------- */
+    const SC = {
+      inicio: () => `<div class="scr" style="padding:48px 28px 28px;gap:20px">
 <div style="display:flex;justify-content:center"><svg width="190" height="160" viewBox="0 0 200 168" aria-hidden="true"><path d="M80 52c-10-12 6-20-2-34M104 48c-10-14 8-22 0-40M128 52c-8-12 6-18 0-30" fill="none" stroke="#8C84B8" stroke-width="5" stroke-linecap="round"/><path d="M40 28l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM166 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#F2A23C"/><path d="M24 76c0 50 30 80 76 80s76-30 76-80" fill="#2A1F3D"/><ellipse cx="100" cy="72" rx="78" ry="16" fill="#B04FD8"/><ellipse cx="100" cy="72" rx="84" ry="16" fill="none" stroke="#2A1F3D" stroke-width="8"/><circle cx="76" cy="68" r="6" fill="#E7B6F5"/><circle cx="118" cy="72" r="4" fill="#E7B6F5"/><path d="M58 154l-10 10M142 154l10 10" stroke="#2A1F3D" stroke-width="7" stroke-linecap="round"/></svg></div>
 <div style="text-align:center"><h1 style="font-size:46px;line-height:1">Feitiços<br>à Mesa!</h1><p style="margin-top:10px;font-size:16px;font-weight:700;color:var(--mid)">O caldeirão de bolso do seu tabuleiro</p></div>
 <div style="display:flex;flex-direction:column;gap:16px;margin-top:6px">
@@ -100,148 +479,179 @@ inicio:()=>`<div class="scr" style="padding:48px 28px 28px;gap:20px">
 <button class="btn w" style="height:72px;flex-direction:column;font-size:22px;line-height:1.1" onclick="A.join()">Entrar na mesa<small style="font:700 13px Nunito;color:var(--mid)">Leia o QR-Code do anfitrião</small></button></div>
 <div class="info" style="margin-top:auto;flex-direction:column;align-items:stretch;border-radius:18px;gap:10px;line-height:1.35"><div style="display:flex;gap:12px;align-items:center">${wifi}<span>Todos no mesmo Wi-Fi, ou no ponto de acesso de um celular.</span></div><div style="display:flex;gap:12px;align-items:center"><span style="width:22px;text-align:center">☀</span><span>Deixe a tela ligada durante a partida.</span></div><div style="display:flex;gap:12px;align-items:center"><span style="width:22px;text-align:center">↻</span><span>Caiu da mesa? Entre de novo e volte com a mesma bruxinha.</span></div></div></div>`,
 
-anfitriao:()=>{const sl=H.slots,cur=sl[sl.length-1],n=sl.filter(s=>s.on).length+1;
-return `<div class="scr"><div class="top">${back('A.home()')}<h1 style="font-size:28px;flex:1">Sua mesa</h1><span style="background:var(--lil);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:800;color:var(--mid)">${n} de 5</span></div>
+      anfitriao: () => {
+        const sl = H.slots, cur = sl[sl.length - 1], n = sl.filter(s => s.on).length + 1;
+        return `<div class="scr"><div class="top">${back('A.home()')}<h1 style="font-size:28px;flex:1">Sua mesa</h1><span style="background:var(--lil);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:800;color:var(--mid)">${n} de 5</span></div>
 <div class="card" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 16px">
-<div class="steps" style="width:100%"><span class="${S.step==1?'on':''}">1 · Mostrar convite</span><span class="${S.step==2?'on':''}">2 · Ler resposta</span></div>
-${S.step==1?`<p style="font-size:15px;font-weight:800">Convite para o Jogador ${cur?cur.n:''} <span id="qpi" style="color:var(--mid)"></span></p>
-${!cur||!cur.parts?'<p style="padding:90px 0;font-weight:800">Gerando convite…</p>':cur.exp<Date.now()?'<p style="padding:70px 0;font-weight:800">Convite expirado</p><button class="btn" style="height:46px;font-size:16px" onclick="A.newInv()">Gerar novo QR-Code</button>':`<div role="img" aria-label="QR-Code de convite" style="padding:8px;border:2px solid var(--lil);border-radius:12px;background:#fff"><canvas id="qr" width="10" height="10" style="width:250px;height:250px"></canvas></div><button class="btn" style="height:46px;font-size:16px" onclick="A.step(2)">Próximo: ler resposta</button>`}`
-:`<p style="font-size:15px;font-weight:800">Leia a resposta do Jogador ${cur.n}</p><div style="position:relative;width:250px;height:250px;border-radius:24px;background:var(--ink);overflow:hidden"><div id="cam"></div><svg width="250" height="250" viewBox="0 0 310 310" style="position:absolute;inset:0"><path d="M50 100V60a10 10 0 0 1 10-10h40M210 50h40a10 10 0 0 1 10 10v40M260 210v40a10 10 0 0 1-10 10h-40M100 260H60a10 10 0 0 1-10-10v-40" fill="none" stroke="#FFFBF2" stroke-width="7" stroke-linecap="round"/></svg></div><p id="si" style="font-size:13px;font-weight:700;color:var(--mid)">Aponte para o QR-Code de resposta do convidado</p><button class="mini" onclick="A.step(1)">Voltar ao convite</button>`}</div>
-${S.err?`<div class="err">${S.err}<button class="mini" onclick="A.newInv()">Tentar de novo (novo convite)</button></div>`:''}
-<div style="display:flex;flex-direction:column;gap:8px;overflow:auto">${[`<div class="row"><i>1</i><span style="flex:1;font-weight:800;font-size:15px">Você · anfitrião</span><span style="color:#2E7D4F;font-size:13px;font-weight:800">✓ Conectado</span></div>`,...sl.map(s=>`<div class="row"><i>${s.n}</i><span style="flex:1;font-weight:800;font-size:15px">Jogador ${s.n}</span>${s.on?'<span style="color:#2E7D4F;font-size:13px;font-weight:800">✓ Conectado</span>':'<span style="color:#9A5A00;font-size:13px;font-weight:800">◔ Aguardando</span>'}</div>`)].join('')}</div>
-<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px"><button class="btn d" onclick="A.newInv(1)" ${n>=5?'disabled':''}>＋ Adicionar jogador</button><button class="btn" onclick="A.start()">Todos conectados</button></div></div>`},
+<div class="steps" style="width:100%"><span class="${S.step == 1 ? 'on' : ''}">1 · Mostrar convite</span><span class="${S.step == 2 ? 'on' : ''}">2 · Ler resposta</span></div>
+${S.step == 1 ? `<p style="font-size:15px;font-weight:800">Convite para o Jogador ${cur ? cur.n : ''} <span id="qpi" style="color:var(--mid)"></span></p>
+${!cur || !cur.parts ? '<p style="padding:90px 0;font-weight:800">Gerando convite…</p>' : cur.exp < Date.now() ? '<p style="padding:70px 0;font-weight:800">Convite expirado</p><button class="btn" style="height:46px;font-size:16px" onclick="A.newInv()">Gerar novo QR-Code</button>' : `<div role="img" aria-label="QR-Code de convite" style="padding:8px;border:2px solid var(--lil);border-radius:12px;background:#fff"><canvas id="qr" width="10" height="10" style="width:250px;height:250px"></canvas></div><button class="btn" style="height:46px;font-size:16px" onclick="A.step(2)">Próximo: ler resposta</button>`}`
+            : `<p style="font-size:15px;font-weight:800">Leia a resposta do Jogador ${cur.n}</p><div style="position:relative;width:250px;height:250px;border-radius:24px;background:var(--ink);overflow:hidden"><div id="cam"></div><svg width="250" height="250" viewBox="0 0 310 310" style="position:absolute;inset:0"><path d="M50 100V60a10 10 0 0 1 10-10h40M210 50h40a10 10 0 0 1 10 10v40M260 210v40a10 10 0 0 1-10 10h-40M100 260H60a10 10 0 0 1-10-10v-40" fill="none" stroke="#FFFBF2" stroke-width="7" stroke-linecap="round"/></svg></div><p id="si" style="font-size:13px;font-weight:700;color:var(--mid)">Aponte para o QR-Code de resposta do convidado</p><button class="mini" onclick="A.step(1)">Voltar ao convite</button>`}</div>
+${S.err ? `<div class="err">${S.err}<button class="mini" onclick="A.newInv()">Tentar de novo (novo convite)</button></div>` : ''}
+<div style="display:flex;flex-direction:column;gap:8px;overflow:auto">${[`<div class="row"><i>1</i><span style="flex:1;font-weight:800;font-size:15px">Você · anfitrião</span><span style="color:#2E7D4F;font-size:13px;font-weight:800">✓ Conectado</span></div>`, ...sl.map(s => `<div class="row"><i>${s.n}</i><span style="flex:1;font-weight:800;font-size:15px">Jogador ${s.n}</span>${s.on ? '<span style="color:#2E7D4F;font-size:13px;font-weight:800">✓ Conectado</span>' : '<span style="color:#9A5A00;font-size:13px;font-weight:800">◔ Aguardando</span>'}</div>`)].join('')}</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px"><button class="btn d" onclick="A.newInv(1)" ${n >= 5 ? 'disabled' : ''}>＋ Adicionar jogador</button><button class="btn" onclick="A.start()">Todos conectados</button></div></div>`
+      },
 
-lerqr:()=>`<div class="scr"><div class="top">${back('A.home()')}<h1 style="font-size:28px">Entrar na mesa</h1></div>
-<div class="steps"><span class="${S.step==1?'on':''}">1 · Ler convite</span><span class="${S.step==2?'on':''}">2 · Mostrar resposta</span></div>
+      lerqr: () => `<div class="scr"><div class="top">${back('A.home()')}<h1 style="font-size:28px">Entrar na mesa</h1></div>
+<div class="steps"><span class="${S.step == 1 ? 'on' : ''}">1 · Ler convite</span><span class="${S.step == 2 ? 'on' : ''}">2 · Mostrar resposta</span></div>
 <div style="display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:6px">
-${S.step==1?`<div style="position:relative;width:310px;height:310px;border-radius:28px;background:var(--ink);overflow:hidden"><div id="cam"></div><svg width="310" height="310" viewBox="0 0 310 310" style="position:absolute;inset:0"><path d="M50 100V60a10 10 0 0 1 10-10h40M210 50h40a10 10 0 0 1 10 10v40M260 210v40a10 10 0 0 1-10 10h-40M100 260H60a10 10 0 0 1-10-10v-40" fill="none" stroke="#FFFBF2" stroke-width="7" stroke-linecap="round"/><path d="M70 150h170" stroke="#F2A23C" stroke-width="4" stroke-linecap="round"/></svg></div>
+${S.step == 1 ? `<div style="position:relative;width:310px;height:310px;border-radius:28px;background:var(--ink);overflow:hidden"><div id="cam"></div><svg width="310" height="310" viewBox="0 0 310 310" style="position:absolute;inset:0"><path d="M50 100V60a10 10 0 0 1 10-10h40M210 50h40a10 10 0 0 1 10 10v40M260 210v40a10 10 0 0 1-10 10h-40M100 260H60a10 10 0 0 1-10-10v-40" fill="none" stroke="#FFFBF2" stroke-width="7" stroke-linecap="round"/><path d="M70 150h170" stroke="#F2A23C" stroke-width="4" stroke-linecap="round"/></svg></div>
 <p style="font-size:17px;font-weight:800;text-align:center;line-height:1.35">Aponte a câmera para o QR-Code<br>no celular do anfitrião</p><p id="si" style="font-size:14px;font-weight:700;color:var(--mid);text-align:center">Se o convite tiver várias partes, mantenha a câmera parada até ler todas.</p>`
-:`<p style="font-size:16px;font-weight:800">Mostre este QR-Code ao anfitrião <span id="qpi" style="color:var(--mid)"></span></p><div class="card" style="padding:10px"><canvas id="qr" width="10" height="10" style="width:280px;height:280px"></canvas></div><p style="font-size:14px;font-weight:700;color:var(--mid);text-align:center">Aguardando a conexão…</p>`}
-${S.err?`<div class="err">${S.err}<button class="mini" onclick="A.join()">Tentar de novo</button></div>`:''}</div>
+          : `<p style="font-size:16px;font-weight:800">Mostre este QR-Code ao anfitrião <span id="qpi" style="color:var(--mid)"></span></p><div class="card" style="padding:10px"><canvas id="qr" width="10" height="10" style="width:280px;height:280px"></canvas></div><p style="font-size:14px;font-weight:700;color:var(--mid);text-align:center">Aguardando a conexão…</p>`}
+${S.err ? `<div class="err">${S.err}<button class="mini" onclick="A.join()">Tentar de novo</button></div>` : ''}</div>
 <div class="info" style="margin-top:auto">${wifi}<span>Fique no mesmo Wi-Fi do anfitrião e com a tela no brilho máximo.</span></div></div>`,
 
-personagem:()=>{const sel=S.sel,taken=i=>Object.entries(S.players).some(([p,v])=>p!=ME()&&v.c===i);
-return `<div class="scr" style="align-items:center;padding:40px 24px 28px;gap:12px"><p style="font:700 22px Fredoka;color:var(--mid)">Feitiços à Mesa!</p><h1 style="font-size:34px;text-align:center">Escolha sua bruxinha</h1>
+      personagem: () => {
+        const sel = S.sel, taken = i => Object.entries(S.players).some(([p, v]) => p != ME() && v.c === i);
+        return `<div class="scr" style="align-items:center;padding:40px 24px 28px;gap:12px"><p style="font:700 22px Fredoka;color:var(--mid)">Feitiços à Mesa!</p><h1 style="font-size:34px;text-align:center">Escolha sua bruxinha</h1>
 <div style="position:relative;width:320px;height:340px;margin-top:12px"><svg width="320" height="320" viewBox="0 0 320 320" aria-hidden="true" style="position:absolute"><circle cx="160" cy="160" r="118" fill="#ECE8F6" stroke="#8C84B8" stroke-width="3" stroke-dasharray="6 10" stroke-linecap="round"/><path d="M160 138l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#F2A23C"/></svg>
-${CH.map((h,i)=>{const t=taken(i),on=sel===i;return `<div style="position:absolute;left:${CPOS[i][0]}px;top:${CPOS[i][1]}px;width:84px;display:flex;flex-direction:column;align-items:center;gap:4px"><button aria-label="${h[0]}${t?', escolhida por outro jogador':''}" aria-pressed="${on}" ${t?'disabled':''} onclick="A.pick(${i})" style="width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;box-sizing:border-box;${t?'background:#EEEAF5;border:2.5px dashed #8C84B8;opacity:.55;cursor:not-allowed':on?'background:#FFF0DC;border:5px solid #F2A23C;box-shadow:0 0 0 3px #2A1F3D;cursor:pointer':'background:#fff;border:2.5px solid #2A1F3D;cursor:pointer'}">${wit(h[1],58)}</button><span style="font-size:13px;font-weight:800;white-space:nowrap">${h[0]}${t?' · ocupada':''}</span></div>`}).join('')}</div>
-<div class="card" style="width:100%;box-sizing:border-box;text-align:center;box-shadow:none;border-radius:20px">${sel!=null?`<p style="font:600 22px Fredoka">${CH[sel][0]}</p><p style="margin-top:4px;font-size:15px;font-weight:700;color:#3E3356">${CH[sel][2].split('.')[0]}.</p>`:'<p style="font-size:15px;font-weight:700;color:#3E3356">Toque numa bruxinha para escolher.</p>'}</div>
-<button class="btn" style="margin-top:auto;align-self:stretch" ${sel==null||S.pend?'disabled':''} onclick="A.cont()">${S.pend?'Aguardando…':'Continuar'}</button></div>`},
+${CH.map((h, i) => { const t = taken(i), on = sel === i; return `<div style="position:absolute;left:${CPOS[i][0]}px;top:${CPOS[i][1]}px;width:84px;display:flex;flex-direction:column;align-items:center;gap:4px"><button aria-label="${h[0]}${t ? ', escolhida por outro jogador' : ''}" aria-pressed="${on}" ${t ? 'disabled' : ''} onclick="A.pick(${i})" style="width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;box-sizing:border-box;${t ? 'background:#EEEAF5;border:2.5px dashed #8C84B8;opacity:.55;cursor:not-allowed' : on ? 'background:#FFF0DC;border:5px solid #F2A23C;box-shadow:0 0 0 3px #2A1F3D;cursor:pointer' : 'background:#fff;border:2.5px solid #2A1F3D;cursor:pointer'}">${wit(h[1], 58)}</button><span style="font-size:13px;font-weight:800;white-space:nowrap">${h[0]}${t ? ' · ocupada' : ''}</span></div>` }).join('')}</div>
+<div class="card" style="width:100%;box-sizing:border-box;text-align:center;box-shadow:none;border-radius:20px">${sel != null ? `<p style="font:600 22px Fredoka">${CH[sel][0]}</p><p style="margin-top:4px;font-size:15px;font-weight:700;color:#3E3356">${CH[sel][2].split('.')[0]}.</p>` : '<p style="font-size:15px;font-weight:700;color:#3E3356">Toque numa bruxinha para escolher.</p>'}</div>
+<button class="btn" style="margin-top:auto;align-self:stretch" ${sel == null || S.pend ? 'disabled' : ''} onclick="A.cont()">${S.pend ? 'Aguardando…' : 'Continuar'}</button></div>`
+      },
 
-principal:()=>{const c=myc(),inv=INV[c],h=CH[c];
-return `<div class="scr"><div style="display:flex;justify-content:space-between;align-items:center"><button class="pill" aria-label="Direção do vento: ${S.wind=='h'?'sentido horário':'sentido anti-horário'}. Ver detalhes" onclick="A.wind()">${wind(28)}${S.wind=='h'?'Horário':'Anti-horário'}</button><button class="pill" style="background:var(--ink);color:var(--cream)" aria-label="Abrir livro de receitas" onclick="A.book('principal')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFBF2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M19 19v2H6"/></svg>Receitas</button></div>
-<div style="display:flex;justify-content:center;gap:10px">${CH.map((x,i)=>{const e=Object.values(S.players).some(v=>v.c===i),me=i==c;return `<div style="display:flex;flex-direction:column;align-items:center;gap:2px;width:52px;opacity:${e?1:.45}"><span role="img" aria-label="${x[0]}" style="width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:${me?'#FFF0DC':'#fff'};border:${me?'3px solid #F2A23C':'2px solid #2A1F3D'}">${wit(x[1],34,3)}</span><span style="font-size:11px;font-weight:800;color:#3E3356">${me?'Você':x[0]}</span></div>`}).join('')}</div>
+      principal: () => {
+        const c = myc(), inv = INV[c], h = CH[c];
+        return `<div class="scr"><div style="display:flex;justify-content:space-between;align-items:center"><button class="pill" aria-label="Direção do vento: ${S.wind == 'h' ? 'sentido horário' : 'sentido anti-horário'}. Ver detalhes" onclick="A.wind()">${wind(28)}${S.wind == 'h' ? 'Horário' : 'Anti-horário'}</button><button class="pill" style="background:var(--ink);color:var(--cream)" aria-label="Abrir livro de receitas" onclick="A.book('principal')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFBF2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M19 19v2H6"/></svg>Receitas</button></div>
+<div style="display:flex;justify-content:center;gap:10px">${CH.map((x, i) => { const e = Object.values(S.players).some(v => v.c === i), me = i == c; return `<div style="display:flex;flex-direction:column;align-items:center;gap:2px;width:52px;opacity:${e ? 1 : .45}"><span role="img" aria-label="${x[0]}" style="width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:${me ? '#FFF0DC' : '#fff'};border:${me ? '3px solid #F2A23C' : '2px solid #2A1F3D'}">${wit(x[1], 34, 3)}</span><span style="font-size:11px;font-weight:800;color:#3E3356">${me ? 'Você' : x[0]}</span></div>` }).join('')}</div>
 <div class="ring" style="width:310px;height:300px"><svg width="300" height="300" viewBox="0 0 300 300" aria-hidden="true" style="position:absolute;left:5px"><polygon points="150,30 264.1,112.9 220.5,247.1 79.5,247.1 35.9,112.9" fill="#ECE8F6" stroke="#2A1F3D" stroke-width="3" stroke-linejoin="round"/></svg>
-<div style="position:absolute;left:100px;top:95px;width:110px;height:110px;border-radius:50%;background:#fff;border:3px solid #2A1F3D;display:flex;align-items:center;justify-content:center">${wit(h[1],92)}</div>
-${ING.map((k,i)=>`<button class="ing ${inv[i]=='b'?'base':inv[i]=='f'?'fut':''}" style="left:${POS[i][0]}px;top:${POS[i][1]}px;width:46px;height:46px;cursor:${inv[i]=='b'?'default':'pointer'}" title="${NM[k]}${inv[i]=='b'?' (base)':inv[i]=='f'?' (ainda vai ter)':''}" aria-label="${NM[k]}${inv[i]=='b'?', base':inv[i]=='f'?', ainda vai ter':', já tem'}" onclick="A.tog(${i})">${icon(k,24,inv[i]=='f'?'#6E66A0':'#2A1F3D')}</button>`).join('')}</div>
-<div style="display:flex;justify-content:center;gap:14px;font-size:12px;font-weight:800;color:#3E3356">${[['#F2A23C','2px solid #2A1F3D','Base'],['#fff','2px solid #2A1F3D','Já tem'],['#FFFBF2','2px dashed #6E66A0','Ainda vai ter']].map(x=>`<span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:16px;border-radius:50%;background:${x[0]};border:${x[1]};box-sizing:border-box"></span>${x[2]}</span>`).join('')}</div>
+<div style="position:absolute;left:100px;top:95px;width:110px;height:110px;border-radius:50%;background:#fff;border:3px solid #2A1F3D;display:flex;align-items:center;justify-content:center">${wit(h[1], 92)}</div>
+${ING.map((k, i) => `<button class="ing ${inv[i] == 'b' ? 'base' : inv[i] == 'f' ? 'fut' : ''}" style="left:${POS[i][0]}px;top:${POS[i][1]}px;width:46px;height:46px;cursor:${inv[i] == 'b' ? 'default' : 'pointer'}" title="${NM[k]}${inv[i] == 'b' ? ' (base)' : inv[i] == 'f' ? ' (ainda vai ter)' : ''}" aria-label="${NM[k]}${inv[i] == 'b' ? ', base' : inv[i] == 'f' ? ', ainda vai ter' : ', já tem'}" onclick="A.tog(${i})">${icon(k, 24, inv[i] == 'f' ? '#6E66A0' : '#2A1F3D')}</button>`).join('')}</div>
+<div style="display:flex;justify-content:center;gap:14px;font-size:12px;font-weight:800;color:#3E3356">${[['#F2A23C', '2px solid #2A1F3D', 'Base'], ['#fff', '2px solid #2A1F3D', 'Já tem'], ['#FFFBF2', '2px dashed #6E66A0', 'Ainda vai ter']].map(x => `<span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:16px;border-radius:50%;background:${x[0]};border:${x[1]};box-sizing:border-box"></span>${x[2]}</span>`).join('')}</div>
 <p style="text-align:center;font-size:12px;font-weight:700;color:var(--mid)">Toque num ingrediente para marcar “já tem” ou “ainda vai ter”.</p>
-${S.role=='host'?`<div style="display:flex;justify-content:center;gap:8px"><button class="mini" onclick="A.hDraw()">🎲 Sortear feitiço</button><button class="mini" onclick="A.hWind()">🌀 Mudar vento</button></div>`:''}
-<div class="card" style="margin-top:auto"><p style="font-size:12px;font-weight:800;letter-spacing:1px;color:var(--mid)">SUA BRUXINHA</p><h1 style="font-size:30px;margin:2px 0 6px">${h[0]}</h1><p style="font-size:15px;font-weight:700;line-height:1.45;color:#3E3356">${h[2]}</p></div></div>`},
+${S.role == 'host' ? `<div style="display:flex;justify-content:center;gap:8px"><button class="mini" onclick="A.hDraw()">🎲 Sortear feitiço</button><button class="mini" onclick="A.hWind()">🌀 Mudar vento</button></div>` : ''}
+<div class="card" style="margin-top:auto"><p style="font-size:12px;font-weight:800;letter-spacing:1px;color:var(--mid)">SUA BRUXINHA</p><h1 style="font-size:30px;margin:2px 0 6px">${h[0]}</h1><p style="font-size:15px;font-weight:700;line-height:1.45;color:#3E3356">${h[2]}</p></div></div>`
+      },
 
-receitas:()=>{const c=myc();
-return `<div class="scr pur" style="padding:20px 0 24px;gap:16px"><div class="top" style="padding:0 20px"><button class="bk" style="width:46px;height:46px" aria-label="Voltar" onclick="A.go(S.prev)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1F3D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h1 style="font-size:30px;color:#fff">Receitas</h1></div>
-<div class="book" id="book" onscroll="A.sc()">${REC.map((g,gi)=>`<section class="pg"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:21px;font-weight:600">${g[0]}</h2><span style="font-size:13px;font-weight:800;color:var(--mid)">${gi+1} / 2</span></div>${g[1].map(r=>{const m=missing(r,c);return `<div class="rc">${chain(r[1])}<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:17px;font-weight:600">${r[0]}</h3><span class="ok ${m?'no':''}">${m?'Falta '+m:'Pode fazer'}</span></div><p style="font-size:14px;font-weight:700;color:#3E3356">${r[2]}</p></div>`}).join('')}</section>`).join('')}</div>
+      receitas: () => {
+        const c = myc();
+        return `<div class="scr pur" style="padding:20px 0 24px;gap:16px"><div class="top" style="padding:0 20px"><button class="bk" style="width:46px;height:46px" aria-label="Voltar" onclick="A.go(S.prev)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1F3D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h1 style="font-size:30px;color:#fff">Receitas</h1></div>
+<div class="book" id="book" onscroll="A.sc()">${REC.map((g, gi) => `<section class="pg"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:21px;font-weight:600">${g[0]}</h2><span style="font-size:13px;font-weight:800;color:var(--mid)">${gi + 1} / 2</span></div>${g[1].map(r => { const m = missing(r, c); return `<div class="rc">${chain(r[1])}<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:17px;font-weight:600">${r[0]}</h3><span class="ok ${m ? 'no' : ''}">${m ? 'Falta ' + m : 'Pode fazer'}</span></div><p style="font-size:14px;font-weight:700;color:#3E3356">${r[2]}</p></div>` }).join('')}</section>`).join('')}</div>
 <div style="padding:0 24px;display:flex;flex-direction:column;align-items:center;gap:8px"><div role="progressbar" aria-label="Posição no livro" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pb" style="width:100%;height:10px;border-radius:99px;background:#5B5190;overflow:hidden"><div id="pbi" style="width:50%;height:100%;background:var(--or);border-radius:99px"></div></div><span style="font-size:13px;font-weight:800;color:#fff">Deslize para virar a página</span></div></div>`},
 
-caldeirao:()=>{const c=myc(),inv=INV[c],m=match(),ok=!!m;
-return `<div class="scr pur" style="gap:12px"><div class="top" style="justify-content:space-between"><h1 style="font-size:22px;color:#fff">Escolha os ingredientes</h1><button class="bk" style="width:46px;height:46px" aria-label="Abrir livro de receitas" onclick="A.book('caldeirao')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2A1F3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M19 19v2H6"/></svg></button></div>
+      caldeirao: () => {
+        const c = myc(), inv = INV[c], m = match(), ok = !!m;
+        return `<div class="scr pur" style="gap:12px"><div class="top" style="justify-content:space-between"><h1 style="font-size:22px;color:#fff">Escolha os ingredientes</h1><button class="bk" style="width:46px;height:46px" aria-label="Abrir livro de receitas" onclick="A.book('caldeirao')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2A1F3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M19 19v2H6"/></svg></button></div>
 <div class="ring" style="width:310px;height:300px"><svg width="310" height="300" aria-hidden="true" style="position:absolute"><circle cx="155" cy="150" r="118" fill="#8A80BD" stroke="#2A1F3D" stroke-width="3" stroke-dasharray="6 10"/></svg>
-<div style="position:absolute;left:110px;top:100px;width:90px;height:100px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 64 72" width="80" height="90" role="img" aria-label="Frasco com a mistura"><path d="M24 6h16M26 6v18L10 54a8 8 0 0 0 7 12h30a8 8 0 0 0 7-12L38 24V6" fill="#fff" stroke="#2A1F3D" stroke-width="3" stroke-linejoin="round"/><path d="M16 46h32l6 9a6 6 0 0 1-5 9H15a6 6 0 0 1-5-9z" fill="${ok?'#F2A23C':S.mix.length?'#B04FD8':'#E2DDF0'}" stroke="#2A1F3D" stroke-width="3"/></svg></div>
-${ING.map((k,i)=>{const ix=S.mix.indexOf(i),lock=inv[i]=='f';return `<button class="ing ${inv[i]=='b'?'base':''} ${lock?'lock':''} ${ix>=0?'sel':''}" style="left:${POS[i][0]-1}px;top:${POS[i][1]-1}px;width:48px;height:48px;cursor:${lock?'not-allowed':'pointer'}" aria-pressed="${ix>=0}" aria-label="${NM[k]}${inv[i]=='b'?' (base)':''}${lock?', você ainda não tem':''}" ${lock?'disabled':''} onclick="A.mixI(${i})">${icon(k,24)}${ix>=0?`<b>${ix+1}</b>`:''}</button>`}).join('')}</div>
+<div style="position:absolute;left:110px;top:100px;width:90px;height:100px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 64 72" width="80" height="90" role="img" aria-label="Frasco com a mistura"><path d="M24 6h16M26 6v18L10 54a8 8 0 0 0 7 12h30a8 8 0 0 0 7-12L38 24V6" fill="#fff" stroke="#2A1F3D" stroke-width="3" stroke-linejoin="round"/><path d="M16 46h32l6 9a6 6 0 0 1-5 9H15a6 6 0 0 1-5-9z" fill="${ok ? '#F2A23C' : S.mix.length ? '#B04FD8' : '#E2DDF0'}" stroke="#2A1F3D" stroke-width="3"/></svg></div>
+${ING.map((k, i) => { const ix = S.mix.indexOf(i), lock = inv[i] == 'f'; return `<button class="ing ${inv[i] == 'b' ? 'base' : ''} ${lock ? 'lock' : ''} ${ix >= 0 ? 'sel' : ''}" style="left:${POS[i][0] - 1}px;top:${POS[i][1] - 1}px;width:48px;height:48px;cursor:${lock ? 'not-allowed' : 'pointer'}" aria-pressed="${ix >= 0}" aria-label="${NM[k]}${inv[i] == 'b' ? ' (base)' : ''}${lock ? ', você ainda não tem' : ''}" ${lock ? 'disabled' : ''} onclick="A.mixI(${i})">${icon(k, 24)}${ix >= 0 ? `<b>${ix + 1}</b>` : ''}</button>` }).join('')}</div>
 <div style="background:var(--cream);border:2.5px solid var(--ink);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;font-weight:800;letter-spacing:1px;color:var(--mid)">SUA MISTURA</span><button style="background:none;border:none;font-size:14px;font-weight:800;color:var(--mid);text-decoration:underline;cursor:pointer;padding:4px" onclick="A.clear()">Limpar</button></div>
-<div style="min-height:36px;display:flex;align-items:center">${S.mix.length?chain(S.mix.map(i=>ING[i]),36):'<span style="font-size:14px;font-weight:700;color:var(--mid)">Toque nos ingredientes, começando por uma base (laranja).</span>'}</div>
-<p style="font-size:15px;font-weight:800">${ok?`Vai sair: ${m[0]}!`:S.mix.length?'Ainda não é uma receita. Confira o livro de receitas.':'&nbsp;'}</p></div>
-<div style="margin-top:auto"><button class="btn" style="width:100%" ${ok?'':'disabled'} onclick="A.cook()">Cozinhar!</button></div></div>`},
+<div style="min-height:36px;display:flex;align-items:center">${S.mix.length ? chain(S.mix.map(i => ING[i]), 36) : '<span style="font-size:14px;font-weight:700;color:var(--mid)">Toque nos ingredientes, começando por uma base (laranja).</span>'}</div>
+<p style="font-size:15px;font-weight:800">${ok ? `Vai sair: ${m[0]}!` : S.mix.length ? 'Ainda não é uma receita. Confira o livro de receitas.' : '&nbsp;'}</p></div>
+<div style="margin-top:auto"><button class="btn" style="width:100%" ${ok ? '' : 'disabled'} onclick="A.cook()">Cozinhar!</button></div></div>`
+      },
 
-resultado:()=>{const r=S.res;
-return `<div class="scr pur" style="align-items:center;padding-top:90px;text-align:center;gap:16px"><p class="tag" style="font-size:13px;font-weight:800;letter-spacing:1.5px;color:#fff">FEITIÇO PRONTO!</p><h1 style="font-size:40px;color:#fff;line-height:1.05">${r[0]}</h1><div style="background:var(--cream);border:2.5px solid var(--ink);border-radius:999px;padding:12px 18px">${chain(r[1],42)}</div>
-<div class="card" style="width:100%;box-sizing:border-box"><p style="font-size:12px;font-weight:800;letter-spacing:1px;color:var(--mid)">EFEITO</p><p style="margin-top:4px;font:600 20px/1.25 Fredoka">${r[2]}</p></div><div class="info" style="background:var(--cream)"><span>🗣️ Escolha um alvo e anuncie em voz alta para todos na mesa.</span></div><button class="btn" style="margin-top:auto;align-self:stretch" onclick="A.go('principal')">Continuar</button></div>`}
-};
+      resultado: () => {
+        const r = S.res;
+        return `<div class="scr pur" style="align-items:center;padding-top:90px;text-align:center;gap:16px"><p class="tag" style="font-size:13px;font-weight:800;letter-spacing:1.5px;color:#fff">FEITIÇO PRONTO!</p><h1 style="font-size:40px;color:#fff;line-height:1.05">${r[0]}</h1><div style="background:var(--cream);border:2.5px solid var(--ink);border-radius:999px;padding:12px 18px">${chain(r[1], 42)}</div>
+<div class="card" style="width:100%;box-sizing:border-box"><p style="font-size:12px;font-weight:800;letter-spacing:1px;color:var(--mid)">EFEITO</p><p style="margin-top:4px;font:600 20px/1.25 Fredoka">${r[2]}</p></div><div class="info" style="background:var(--cream)"><span>🗣️ Escolha um alvo e anuncie em voz alta para todos na mesa.</span></div><button class="btn" style="margin-top:auto;align-self:stretch" onclick="A.go('principal')">Continuar</button></div>`
+      }
+    };
 
-function overlay(){
-if(S.ov=='wind'){const h=S.wind=='h',n=Object.values(H.slots).filter(s=>s.on).length;
-return `<div class="ov" role="alertdialog" aria-labelledby="gt" style="background:#C9C3E3"><svg width="390" height="300" viewBox="0 0 390 300" aria-hidden="true" style="position:absolute;left:0;top:0;z-index:-1"><path d="M-10 60c60-30 100 30 160 0s90 20 140-10M40 250c60-30 100 30 160 0s90 20 190-20" fill="none" stroke="#8C84B8" stroke-width="6" stroke-linecap="round"/></svg>
-<p class="tag">${S.det?'DIREÇÃO DO VENTO':'O VENTO MUDOU!'}</p><div style="width:168px;height:168px;border-radius:50%;background:var(--lil);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center">${wind(110,1.6)}</div>
-<h1 id="gt" style="font-size:26px;line-height:1.15;margin-top:6px;font-weight:600">Gire o tabuleiro no sentido</h1><p style="font:700 34px/1 Fredoka;background:var(--or);border:2.5px solid var(--ink);border-radius:16px;padding:8px 18px">${h?'HORÁRIO':'ANTI-HORÁRIO'}</p><p style="font-size:16px;font-weight:700;color:#3E3356">${h?'Como os ponteiros do relógio':'Contrário aos ponteiros do relógio'}</p>
-<button class="btn" style="margin-top:auto;align-self:stretch" onclick="A.close()">Entendi!</button><p style="font-size:14px;font-weight:800;margin-top:8px">${S.role=='guest'||n?'Todos na mesa estão vendo este aviso':'Aviso exibido só neste aparelho'}</p></div>`}
-if(S.ov=='draw')return `<div class="ov pur" style="padding-top:150px" role="alertdialog" aria-labelledby="bt"><p class="tag" style="color:#fff">VOCÊ FOI SORTEADA!</p><h1 id="bt" style="font-size:34px;line-height:1.1;color:#fff">Vamos cozinhar uns feitiços!</h1><button class="btn" style="width:150px;font-weight:700;font-size:22px;letter-spacing:1px;margin-top:10px" onclick="A.bora()">BORA!</button></div>`;
-if(S.lost)return `<div class="ov" style="background:rgba(42,31,61,.92);color:#fff;justify-content:center;padding-top:0"><h1 style="font-size:28px">Conexão perdida</h1><p style="font-weight:700">O anfitrião saiu da mesa. Entre de novo e volte com a mesma bruxinha.</p><button class="btn w" onclick="A.home()">Entrar de novo</button></div>`;
-return ''}
+    function overlay() {
+      if (S.ov == 'wind') {
+        const h = S.wind == 'h', n = Object.values(H.slots).filter(s => s.on).length;
+        return `<div class="ov" role="alertdialog" aria-labelledby="gt" style="background:#C9C3E3"><svg width="390" height="300" viewBox="0 0 390 300" aria-hidden="true" style="position:absolute;left:0;top:0;z-index:-1"><path d="M-10 60c60-30 100 30 160 0s90 20 140-10M40 250c60-30 100 30 160 0s90 20 190-20" fill="none" stroke="#8C84B8" stroke-width="6" stroke-linecap="round"/></svg>
+<p class="tag">${S.det ? 'DIREÇÃO DO VENTO' : 'O VENTO MUDOU!'}</p><div style="width:168px;height:168px;border-radius:50%;background:var(--lil);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center">${wind(110, 1.6)}</div>
+<h1 id="gt" style="font-size:26px;line-height:1.15;margin-top:6px;font-weight:600">Gire o tabuleiro no sentido</h1><p style="font:700 34px/1 Fredoka;background:var(--or);border:2.5px solid var(--ink);border-radius:16px;padding:8px 18px">${h ? 'HORÁRIO' : 'ANTI-HORÁRIO'}</p><p style="font-size:16px;font-weight:700;color:#3E3356">${h ? 'Como os ponteiros do relógio' : 'Contrário aos ponteiros do relógio'}</p>
+<button class="btn" style="margin-top:auto;align-self:stretch" onclick="A.close()">Entendi!</button><p style="font-size:14px;font-weight:800;margin-top:8px">${S.role == 'guest' || n ? 'Todos na mesa estão vendo este aviso' : 'Aviso exibido só neste aparelho'}</p></div>`
+      }
+      if (S.ov == 'draw') return `<div class="ov pur" style="padding-top:150px" role="alertdialog" aria-labelledby="bt"><p class="tag" style="color:#fff">VOCÊ FOI SORTEADA!</p><h1 id="bt" style="font-size:34px;line-height:1.1;color:#fff">Vamos cozinhar uns feitiços!</h1><button class="btn" style="width:150px;font-weight:700;font-size:22px;letter-spacing:1px;margin-top:10px" onclick="A.bora()">BORA!</button></div>`;
+      if (S.lost) return `<div class="ov" style="background:rgba(42,31,61,.92);color:#fff;justify-content:center;padding-top:0"><h1 style="font-size:28px">Conexão perdida</h1><p style="font-weight:700">O anfitrião saiu da mesa. Entre de novo e volte com a mesma bruxinha.</p><button class="btn w" onclick="A.home()">Entrar de novo</button></div>`;
+      return ''
+    }
 
-function render(){$('#app').innerHTML=SC[S.scr]()+overlay();const cam=$('#cam');if(cam){V.style.cssText='width:100%;height:100%;object-fit:cover;display:block';cam.style.cssText='width:100%;height:100%';cam.appendChild(V)}drawQR();if(S.scr=='receitas')A.sc()}
+    function render() { $('#app').innerHTML = SC[S.scr]() + overlay(); const cam = $('#cam'); if (cam) { V.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block'; cam.style.cssText = 'width:100%;height:100%'; cam.appendChild(V) } drawQR(); if (S.scr == 'receitas') A.sc() }
 
-/* ---------- QR ---------- */
-const V=document.createElement('video');V.setAttribute('playsinline','');V.muted=true;
-let qi=0,scan=null,got={};
-const curParts=()=>S.scr=='anfitriao'&&S.step==1?H.slots[H.slots.length-1]?.parts:S.scr=='lerqr'&&S.step==2?G.parts:null;
-function drawQR(){const cv=$('#qr'),ps=curParts();if(!cv||!ps)return;qi%=ps.length;const q=qrcode(0,'L');q.addData(ps[qi]);q.make();const n=q.getModuleCount(),z=Math.max(3,Math.floor(300/(n+4)));cv.width=cv.height=(n+4)*z;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.fillStyle='#2A1F3D';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect((c+2)*z,(r+2)*z,z,z);const t=$('#qpi');if(t)t.textContent=ps.length>1?`· parte ${qi+1} de ${ps.length}`:''}
-setInterval(()=>{const ps=curParts();if(ps&&ps.length>1){qi=(qi+1)%ps.length;drawQR()}},1500);
-function stopScan(){if(scan)scan.stop();scan=null;got={}}
-async function startScan(done){stopScan();let st;try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});V.srcObject=st;await V.play()}catch(e){S.err='Não foi possível usar a câmera. Permita o acesso à câmera e tente de novo.';render();return}
-const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});let run=true;scan={stop(){run=false;st.getTracks().forEach(t=>t.stop())}};
-(function lp(){if(!run)return;if(V.videoWidth){cv.width=V.videoWidth;cv.height=V.videoHeight;cx.drawImage(V,0,0);const r=jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height);if(r){const m=/^FM\|(\d+)\|(\d+)\|(.+)$/.exec(r.data);if(m){got[m[1]]=m[3];const n=+m[2],k=Object.keys(got).length;const si=$('#si');if(si)si.textContent=`Parte ${k} de ${n} lida`;if(k>=n){const s=Array.from({length:n},(_,i)=>got[i]).join('');stopScan();done(s);return}}}}setTimeout(lp,110)})()}
-const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const pipe=async(d,C)=>new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new C('deflate-raw'))).arrayBuffer());
-const pack=async o=>b64(await pipe(JSON.stringify(o),CompressionStream));
-const unpack=async t=>JSON.parse(new TextDecoder().decode(await pipe(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),DecompressionStream)));
-const chunks=s=>{const n=Math.ceil(s.length/380);return Array.from({length:n},(_,i)=>`FM|${i}|${n}|${s.slice(i*380,i*380+380)}`)};
-const gather=pc=>new Promise(r=>{const f=()=>{if(pc.iceGatheringState=='complete'){pc.removeEventListener('icegatheringstatechange',f);r()}};if(pc.iceGatheringState=='complete')return r();pc.addEventListener('icegatheringstatechange',f);setTimeout(r,3000)});
+    /* ---------- QR ---------- */
+    const V = document.createElement('video'); V.setAttribute('playsinline', ''); V.muted = true;
+    let qi = 0, scan = null, got = {};
+    const curParts = () => S.scr == 'anfitriao' && S.step == 1 ? H.slots[H.slots.length - 1]?.parts : S.scr == 'lerqr' && S.step == 2 ? G.parts : null;
+    function drawQR() { const cv = $('#qr'), ps = curParts(); if (!cv || !ps) return; qi %= ps.length; const q = qrcode(0, 'L'); q.addData(ps[qi]); q.make(); const n = q.getModuleCount(), z = Math.max(3, Math.floor(300 / (n + 4))); cv.width = cv.height = (n + 4) * z; const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.fillStyle = '#2A1F3D'; for (let r = 0; r < n; r++)for (let c = 0; c < n; c++)if (q.isDark(r, c)) x.fillRect((c + 2) * z, (r + 2) * z, z, z); const t = $('#qpi'); if (t) t.textContent = ps.length > 1 ? `· parte ${qi + 1} de ${ps.length}` : '' }
+    setInterval(() => { const ps = curParts(); if (ps && ps.length > 1) { qi = (qi + 1) % ps.length; drawQR() } }, 1500);
+    function stopScan() { if (scan) scan.stop(); scan = null; got = {} }
+    async function startScan(done) {
+      stopScan(); let st; try { st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); V.srcObject = st; await V.play() } catch (e) { S.err = 'Não foi possível usar a câmera. Permita o acesso à câmera e tente de novo.'; render(); return }
+      const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true }); let run = true; scan = { stop() { run = false; st.getTracks().forEach(t => t.stop()) } };
+      (function lp() { if (!run) return; if (V.videoWidth) { cv.width = V.videoWidth; cv.height = V.videoHeight; cx.drawImage(V, 0, 0); const r = jsQR(cx.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height); if (r) { const m = /^FM\|(\d+)\|(\d+)\|(.+)$/.exec(r.data); if (m) { got[m[1]] = m[3]; const n = +m[2], k = Object.keys(got).length; const si = $('#si'); if (si) si.textContent = `Parte ${k} de ${n} lida`; if (k >= n) { const s = Array.from({ length: n }, (_, i) => got[i]).join(''); stopScan(); done(s); return } } } } setTimeout(lp, 110) })()
+    }
+    const b64 = u => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const pipe = async (d, C) => new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new C('deflate-raw'))).arrayBuffer());
+    const pack = async o => b64(await pipe(JSON.stringify(o), CompressionStream));
+    const unpack = async t => JSON.parse(new TextDecoder().decode(await pipe(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), DecompressionStream)));
+    const chunks = s => { const n = Math.ceil(s.length / 380); return Array.from({ length: n }, (_, i) => `FM|${i}|${n}|${s.slice(i * 380, i * 380 + 380)}`) };
+    const gather = pc => new Promise(r => { const f = () => { if (pc.iceGatheringState == 'complete') { pc.removeEventListener('icegatheringstatechange', f); r() } }; if (pc.iceGatheringState == 'complete') return r(); pc.addEventListener('icegatheringstatechange', f); setTimeout(r, 3000) });
 
-/* ---------- rede (WebRTC, sinalização por QR) ---------- */
-const H={slots:[],n:1},G={parts:null,dc:null,pc:null};
-const send=(dc,m)=>{try{if(dc&&dc.readyState=='open')dc.send(JSON.stringify(m))}catch(e){}};
-const bc=m=>H.slots.forEach(s=>s.on&&send(s.dc,m));
-const bState=()=>bc({t:'state',p:S.players,w:S.wind});
-function showWind(dir,d){setTimeout(()=>{S.wind=dir;S.ov='wind';S.det=false;render()},d)}
-async function newInv(){const pc=new RTCPeerConnection({iceServers:[]}),dc=pc.createDataChannel('m');const s={n:++H.n,pc,dc,on:false,parts:null,exp:Date.now()+18e4};
-H.slots=H.slots.filter(x=>x.on);H.slots.push(s);S.err='';qi=0;render();
-dc.onopen=()=>{s.on=true;stopScan();render()};dc.onclose=()=>{if(s.on){s.on=false;if(s.pid&&S.players[s.pid])S.players[s.pid].on=false;bState();toast('Um jogador saiu. O jogo continua.');render()}};
-dc.onmessage=e=>{const m=JSON.parse(e.data);if(m.t=='hello'){s.pid=m.pid;const p=S.players[m.pid];S.players[m.pid]=p?{...p,on:true}:{c:null,on:true};bState();render()}
-if(m.t=='pick'){const t=Object.entries(S.players).some(([p,v])=>p!=s.pid&&v.c===m.c);if(t)send(dc,{t:'deny'});else S.players[s.pid].c=m.c;bState();render()}};
-await pc.setLocalDescription(await pc.createOffer());await gather(pc);s.parts=chunks(await pack({s:pc.localDescription.sdp}));render()}
-async function hostRead(txt){const s=H.slots[H.slots.length-1];try{const o=await unpack(txt);await s.pc.setRemoteDescription({type:'answer',sdp:o.s});const si=$('#si');if(si)si.textContent='Conectando…';setTimeout(()=>{if(!s.on){S.err='Tempo esgotado ao conectar. Verifique se estão na mesma rede.';render()}},15000)}catch(e){S.err='QR-Code de resposta inválido.';render()}}
-async function guestRead(txt){try{const o=await unpack(txt);const pc=new RTCPeerConnection({iceServers:[]});G.pc=pc;
-pc.ondatachannel=e=>{const dc=e.channel;G.dc=dc;dc.onopen=()=>{stopScan();S.lost=false;send(dc,{t:'hello',pid});S.step=1;go('personagem')};
-dc.onclose=()=>{if(S.role=='guest'){S.lost=true;render()}};
-dc.onmessage=ev=>{const m=JSON.parse(ev.data);
-if(m.t=='state'){S.players=m.p;S.wind=m.w;const me=S.players[pid];if(S.scr=='personagem'&&me&&me.c!=null&&(S.pend||S.sel==null)){S.sel=me.c;S.pend=false;go('principal');return}render()}
-if(m.t=='deny'){S.pend=false;S.sel=null;toast('Essa bruxinha já foi escolhida por outra pessoa.');render()}
-if(m.t=='wind')showWind(m.dir,m.d);
-if(m.t=='draw'&&m.pid==pid)setTimeout(()=>{S.ov='draw';render()},m.d)}};
-await pc.setRemoteDescription({type:'offer',sdp:o.s});await pc.setLocalDescription(await pc.createAnswer());await gather(pc);G.parts=chunks(await pack({s:pc.localDescription.sdp}));S.step=2;qi=0;render();
-setTimeout(()=>{if(!G.dc||G.dc.readyState!='open'){S.err='Tempo esgotado. Peça ao anfitrião para ler de novo ou gerar novo convite.';render()}},45000)}catch(e){S.err='QR-Code de convite inválido ou câmera indisponível.';render()}}
+    /* ---------- rede (WebRTC, sinalização por QR) ---------- */
+    const H = { slots: [], n: 1 }, G = { parts: null, dc: null, pc: null };
+    const send = (dc, m) => { try { if (dc && dc.readyState == 'open') dc.send(JSON.stringify(m)) } catch (e) { } };
+    const bc = m => H.slots.forEach(s => s.on && send(s.dc, m));
+    const bState = () => bc({ t: 'state', p: S.players, w: S.wind });
+    function showWind(dir, d) { setTimeout(() => { S.wind = dir; S.ov = 'wind'; S.det = false; render() }, d) }
+    async function newInv() {
+      const pc = new RTCPeerConnection({ iceServers: [] }), dc = pc.createDataChannel('m'); const s = { n: ++H.n, pc, dc, on: false, parts: null, exp: Date.now() + 18e4 };
+      H.slots = H.slots.filter(x => x.on); H.slots.push(s); S.err = ''; qi = 0; render();
+      dc.onopen = () => { s.on = true; stopScan(); render() }; dc.onclose = () => { if (s.on) { s.on = false; if (s.pid && S.players[s.pid]) S.players[s.pid].on = false; bState(); toast('Um jogador saiu. O jogo continua.'); render() } };
+      dc.onmessage = e => {
+        const m = JSON.parse(e.data); if (m.t == 'hello') { s.pid = m.pid; const p = S.players[m.pid]; S.players[m.pid] = p ? { ...p, on: true } : { c: null, on: true }; bState(); render() }
+        if (m.t == 'pick') { const t = Object.entries(S.players).some(([p, v]) => p != s.pid && v.c === m.c); if (t) send(dc, { t: 'deny' }); else S.players[s.pid].c = m.c; bState(); render() }
+      };
+      await pc.setLocalDescription(await pc.createOffer()); await gather(pc); s.parts = chunks(await pack({ s: pc.localDescription.sdp })); render()
+    }
+    async function hostRead(txt) { const s = H.slots[H.slots.length - 1]; try { const o = await unpack(txt); await s.pc.setRemoteDescription({ type: 'answer', sdp: o.s }); const si = $('#si'); if (si) si.textContent = 'Conectando…'; setTimeout(() => { if (!s.on) { S.err = 'Tempo esgotado ao conectar. Verifique se estão na mesma rede.'; render() } }, 15000) } catch (e) { S.err = 'QR-Code de resposta inválido.'; render() } }
+    async function guestRead(txt) {
+      try {
+        const o = await unpack(txt); const pc = new RTCPeerConnection({ iceServers: [] }); G.pc = pc;
+        pc.ondatachannel = e => {
+          const dc = e.channel; G.dc = dc; dc.onopen = () => { stopScan(); S.lost = false; send(dc, { t: 'hello', pid }); S.step = 1; go('personagem') };
+          dc.onclose = () => { if (S.role == 'guest') { S.lost = true; render() } };
+          dc.onmessage = ev => {
+            const m = JSON.parse(ev.data);
+            if (m.t == 'state') { S.players = m.p; S.wind = m.w; const me = S.players[pid]; if (S.scr == 'personagem' && me && me.c != null && (S.pend || S.sel == null)) { S.sel = me.c; S.pend = false; go('principal'); return } render() }
+            if (m.t == 'deny') { S.pend = false; S.sel = null; toast('Essa bruxinha já foi escolhida por outra pessoa.'); render() }
+            if (m.t == 'wind') showWind(m.dir, m.d);
+            if (m.t == 'draw' && m.pid == pid) setTimeout(() => { S.ov = 'draw'; render() }, m.d)
+          }
+        };
+        await pc.setRemoteDescription({ type: 'offer', sdp: o.s }); await pc.setLocalDescription(await pc.createAnswer()); await gather(pc); G.parts = chunks(await pack({ s: pc.localDescription.sdp })); S.step = 2; qi = 0; render();
+        setTimeout(() => { if (!G.dc || G.dc.readyState != 'open') { S.err = 'Tempo esgotado. Peça ao anfitrião para ler de novo ou gerar novo convite.'; render() } }, 45000)
+      } catch (e) { S.err = 'QR-Code de convite inválido ou câmera indisponível.'; render() }
+    }
 
-/* ---------- anfitrião: sorteios ---------- */
-let tm=[];
-const rnd=(a,b)=>(a+Math.random()*(b-a))*1000;
-function hWind(){const dir=S.wind=='h'?'a':'h';bc({t:'wind',dir,d:2000});showWind(dir,2000);setTimeout(bState,2100)}
-function hDraw(){const c=Object.entries(S.players).filter(([p,v])=>v.c!=null&&v.on);if(!c.length)return toast('Ninguém escolheu bruxinha ainda.');const p=c[Math.floor(Math.random()*c.length)][0];bc({t:'draw',pid:p,d:2000});if(p=='host')setTimeout(()=>{S.ov='draw';render()},2000)}
-function loop(){tm.push(setTimeout(()=>{hWind();loop()},rnd(45,90)));}
-function loop2(){tm.push(setTimeout(()=>{hDraw();loop2()},rnd(60,120)))}
+    /* ---------- anfitrião: sorteios ---------- */
+    let tm = [];
+    const rnd = (a, b) => (a + Math.random() * (b - a)) * 1000;
+    function hWind() { const dir = S.wind == 'h' ? 'a' : 'h'; bc({ t: 'wind', dir, d: 2000 }); showWind(dir, 2000); setTimeout(bState, 2100) }
+    function hDraw() { const c = Object.entries(S.players).filter(([p, v]) => v.c != null && v.on); if (!c.length) return toast('Ninguém escolheu bruxinha ainda.'); const p = c[Math.floor(Math.random() * c.length)][0]; bc({ t: 'draw', pid: p, d: 2000 }); if (p == 'host') setTimeout(() => { S.ov = 'draw'; render() }, 2000) }
+    function loop() { tm.push(setTimeout(() => { hWind(); loop() }, rnd(45, 90))); }
+    function loop2() { tm.push(setTimeout(() => { hDraw(); loop2() }, rnd(60, 120))) }
 
-/* ---------- ações ---------- */
-const A={
-go(s){S.scr=s;S.ov=null;render()},
-home(){stopScan();if(S.role=='host'){tm.forEach(clearTimeout);H.slots.forEach(s=>s.pc.close())}if(G.pc)G.pc.close();G.dc=null;S.role=null;S.lost=false;S.err='';S.players={host:{c:null,on:true}};H.slots=[];H.n=1;S.sel=null;S.pend=false;S.step=1;A.go('inicio')},
-host(){S.role='host';S.step=1;S.err='';S.sel=null;A.go('anfitriao');if(!window.RTCPeerConnection||!window.CompressionStream){S.err='Este navegador não suporta a conexão P2P necessária.';render();return}newInv()},
-newInv(add){S.step=1;stopScan();newInv()},
-step(n){S.step=n;S.err='';stopScan();render();if(n==2)startScan(hostRead)},
-join(){S.role='guest';S.step=1;S.err='';G.parts=null;A.go('lerqr');if(!window.RTCPeerConnection||!window.CompressionStream){S.err='Este navegador não suporta a conexão P2P necessária.';render();return}startScan(guestRead)},
-start(){stopScan();tm.forEach(clearTimeout);tm=[];loop();loop2();try{navigator.wakeLock&&navigator.wakeLock.request('screen')}catch(e){}A.go('personagem')},
-pick(i){S.sel=i;render()},
-cont(){if(S.role=='host'){S.players.host.c=S.sel;bState();A.go('principal')}else{S.pend=true;send(G.dc,{t:'pick',c:S.sel});render()}},
-tog(i){const c=myc();if(INV[c][i]=='b')return;INV[c][i]=INV[c][i]=='f'?'h':'f';ls.s('inv',INV);render()},
-wind(){S.ov='wind';S.det=true;render()},
-close(){S.ov=null;render()},
-book(from){S.prev=from;A.go('receitas')},
-sc(){const b=$('#book');if(!b)return;const p=b.scrollWidth>b.clientWidth?b.scrollLeft/(b.scrollWidth-b.clientWidth)*100:0;$('#pbi').style.width=(50+p/2)+'%';$('#pb').setAttribute('aria-valuenow',Math.round(p))},
-bora(){S.mix=[];S.ov=null;A.go('caldeirao')},
-mixI(i){const k=S.mix.indexOf(i);k>=0?S.mix.splice(k,1):S.mix.length<4&&S.mix.push(i);render()},
-clear(){S.mix=[];render()},
-cook(){S.res=match();S.mix=[];A.go('resultado')},
-hDraw,hWind
-};
-render();
-</script>
+    /* ---------- ações ---------- */
+    const A = {
+      go(s) { S.scr = s; S.ov = null; render() },
+      home() { stopScan(); if (S.role == 'host') { tm.forEach(clearTimeout); H.slots.forEach(s => s.pc.close()) } if (G.pc) G.pc.close(); G.dc = null; S.role = null; S.lost = false; S.err = ''; S.players = { host: { c: null, on: true } }; H.slots = []; H.n = 1; S.sel = null; S.pend = false; S.step = 1; A.go('inicio') },
+      host() { S.role = 'host'; S.step = 1; S.err = ''; S.sel = null; A.go('anfitriao'); if (!window.RTCPeerConnection || !window.CompressionStream) { S.err = 'Este navegador não suporta a conexão P2P necessária.'; render(); return } newInv() },
+      newInv(add) { S.step = 1; stopScan(); newInv() },
+      step(n) { S.step = n; S.err = ''; stopScan(); render(); if (n == 2) startScan(hostRead) },
+      join() { S.role = 'guest'; S.step = 1; S.err = ''; G.parts = null; A.go('lerqr'); if (!window.RTCPeerConnection || !window.CompressionStream) { S.err = 'Este navegador não suporta a conexão P2P necessária.'; render(); return } startScan(guestRead) },
+      start() { stopScan(); tm.forEach(clearTimeout); tm = []; loop(); loop2(); try { navigator.wakeLock && navigator.wakeLock.request('screen') } catch (e) { } A.go('personagem') },
+      pick(i) { S.sel = i; render() },
+      cont() { if (S.role == 'host') { S.players.host.c = S.sel; bState(); A.go('principal') } else { S.pend = true; send(G.dc, { t: 'pick', c: S.sel }); render() } },
+      tog(i) { const c = myc(); if (INV[c][i] == 'b') return; INV[c][i] = INV[c][i] == 'f' ? 'h' : 'f'; ls.s('inv', INV); render() },
+      wind() { S.ov = 'wind'; S.det = true; render() },
+      close() { S.ov = null; render() },
+      book(from) { S.prev = from; A.go('receitas') },
+      sc() { const b = $('#book'); if (!b) return; const p = b.scrollWidth > b.clientWidth ? b.scrollLeft / (b.scrollWidth - b.clientWidth) * 100 : 0; $('#pbi').style.width = (50 + p / 2) + '%'; $('#pb').setAttribute('aria-valuenow', Math.round(p)) },
+      bora() { S.mix = []; S.ov = null; A.go('caldeirao') },
+      mixI(i) { const k = S.mix.indexOf(i); k >= 0 ? S.mix.splice(k, 1) : S.mix.length < 4 && S.mix.push(i); render() },
+      clear() { S.mix = []; render() },
+      cook() { S.res = match(); S.mix = []; A.go('resultado') },
+      hDraw, hWind
+    };
+    function fit() { const k = Math.min(1, innerWidth / 390); document.documentElement.style.setProperty('--k', k) }
+    addEventListener('resize', fit); fit();
+    render();
+  </script>
 </body>
+
 </html>
